@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: layout(~{::main}, 'Characteristics', 'Characteristics', 'Lista cu caracteristici.')}">
+<main>
+  <div class="container">
+    <div class="btns">
+      <a class="btn" th:href="@{/characteristics/new}">Add characteristic</a>
+    </div>
+
+    <table class="table">
+      <thead>
+      <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Actions</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr th:each="c : ${characteristics}">
+        <td th:text="${c.idcharacteristic}"></td>
+        <td th:text="${c.name}"></td>
+        <td>
+          <a class="btn" th:href="@{/characteristics/edit/{id}(id=${c.idcharacteristic})}">Edit</a>
+          <a class="btn" th:href="@{/characteristics/delete/{id}(id=${c.idcharacteristic})}"
+             onclick="return confirm('Delete this characteristic?');">Delete</a>
+        </td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
+</main>
+</html>

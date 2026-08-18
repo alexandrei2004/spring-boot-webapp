@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="layout :: layout(~{::section}, 'Create species', 'Create species', 'Add a new species')">
+<body>
+<section class="container">
+
+  <form class="form" th:action="@{/species}" th:object="${speciesObj}" method="post">
+    <label>Name</label>
+    <input type="text" th:field="*{name}" required>
+
+    <div class="btns">
+      <button class="btn" type="submit">Save</button>
+      <a class="btn" th:href="@{/species}">Back</a>
+    </div>
+  </form>
+
+</section>
+</body>
+</html>

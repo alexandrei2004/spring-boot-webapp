@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: layout(~{::main}, 'Edit animal', 'Edit animal', 'Modifică animalul existent.')}">
+<main>
+  <form class="form" th:action="@{/animals/update/{id}(id=${animal.idanimal})}" th:object="${animal}" method="post">
+    <label>Name</label>
+    <input type="text" th:field="*{name}" required>
+
+    <label>Birth date</label>
+    <input type="date" th:field="*{birthDate}">
+
+    <label>Species</label>
+    <input type="text" th:field="*{species}" required>
+
+    <div class="btns" style="justify-content:flex-start;">
+      <button class="btn" type="submit">Update</button>
+      <a class="btn" th:href="@{/animals}">Back</a>
+    </div>
+  </form>
+</main>
+</html>

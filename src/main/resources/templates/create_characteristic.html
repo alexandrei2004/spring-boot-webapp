@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: layout(~{::main}, 'Create characteristic', 'Create characteristic', 'Adaugă o caracteristică nouă.')}">
+<main>
+  <form class="form" th:action="@{/characteristics}" th:object="${characteristic}" method="post">
+    <label>Name</label>
+    <input type="text" th:field="*{name}" placeholder="Characteristic name" required>
+
+    <div class="btns" style="justify-content:flex-start;">
+      <button class="btn" type="submit">Save</button>
+      <a class="btn" th:href="@{/characteristics}">Back</a>
+    </div>
+  </form>
+</main>
+</html>

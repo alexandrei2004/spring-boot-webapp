@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="layout :: layout(~{::section}, 'Edit species', 'Edit species', 'Update species name')">
+<body>
+<section class="container">
+
+  <form class="form"
+        th:action="@{/species/{id}(id=${speciesObj.idspecies})}"
+        th:object="${speciesObj}"
+        method="post">
+
+    <label>Name</label>
+    <input type="text" th:field="*{name}" required>
+
+    <div class="btns">
+      <button class="btn" type="submit">Save</button>
+      <a class="btn" th:href="@{/species}">Back</a>
+    </div>
+  </form>
+
+</section>
+</body>
+</html>

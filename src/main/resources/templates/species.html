@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="layout :: layout(~{::section}, 'Species', 'Species', 'Manage species list')">
+<body>
+<section class="container">
+
+  <div class="btns">
+    <a class="btn" th:href="@{/species/new}">Add species</a>
+  </div>
+
+  <table class="table">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr th:each="s : ${species}">
+        <td th:text="${s.idspecies}"></td>
+        <td th:text="${s.name}"></td>
+        <td>
+          <a class="btn" th:href="@{/species/{id}/edit(id=${s.idspecies})}">Edit</a>
+          <a class="btn btn-danger"
+             th:href="@{/species/{id}/delete(id=${s.idspecies})}"
+             onclick="return confirm('Delete this species?');">Delete</a>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+</section>
+</body>
+</html>

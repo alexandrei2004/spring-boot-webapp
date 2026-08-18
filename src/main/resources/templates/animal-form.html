@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8" />
+  <title>Animal Form</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<h1 th:text="${mode == 'edit'} ? 'Edit animal' : 'Create new animal'">Create new animal</h1>
+
+<form th:action="${mode == 'edit'} ? @{/animals/{id}(id=${animal.idanimal})} : @{/animals}" method="post">
+
+  <label>Name</label><br>
+  <input type="text" name="name" th:value="${animal.name}" required><br><br>
+
+  <label>Birth date</label><br>
+  <input type="date" name="birthDate" th:value="${animal.birthDate}"><br><br>
+
+  <label>Species</label><br>
+  <select name="speciesId" required>
+    <option value="">Choose...</option>
+    <option th:each="s : ${speciesList}"
+            th:value="${s.idspecies}"
+            th:text="${s.name}"
+            th:selected="${animal.species != null and animal.species.idspecies == s.idspecies}">
+    </option>
+  </select>
+  <br><br>
+
+  <label>Diet</label><br>
+  <select name="dietId" required>
+    <option value="">Choose...</option>
+    <option th:each="c : ${dietOptions}"
+            th:value="${c.idcharacteristic}"
+            th:text="${c.value}"
+            th:selected="${animal.diet != null and animal.diet.idcharacteristic == c.idcharacteristic}">
+    </option>
+  </select>
+  <br><br>
+
+  <label>Habitat</label><br>
+  <select name="habitatId" required>
+    <option value="">Choose...</option>
+    <option th:each="c : ${habitatOptions}"
+            th:value="${c.idcharacteristic}"
+            th:text="${c.value}"
+            th:selected="${animal.habitat != null and animal.habitat.idcharacteristic == c.idcharacteristic}">
+    </option>
+  </select>
+  <br><br>
+
+  <label>Class</label><br>
+  <select name="classId" required>
+    <option value="">Choose...</option>
+    <option th:each="c : ${classOptions}"
+            th:value="${c.idcharacteristic}"
+            th:text="${c.value}"
+            th:selected="${animal.animalClass != null and animal.animalClass.idcharacteristic == c.idcharacteristic}">
+    </option>
+  </select>
+  <br><br>
+
+  <label>Weight (kg)</label><br>
+  <select name="weightId" required>
+    <option value="">Choose...</option>
+    <option th:each="c : ${weightOptions}"
+            th:value="${c.idcharacteristic}"
+            th:text="${c.value}"
+            th:selected="${animal.weight != null and animal.weight.idcharacteristic == c.idcharacteristic}">
+    </option>
+  </select>
+  <br><br>
+
+  <button type="submit">Save</button>
+  <a th:href="@{/animals}">Back</a>
+</form>
+
+</body>
+</html>

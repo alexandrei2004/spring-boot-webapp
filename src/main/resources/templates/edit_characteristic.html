@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: layout(~{::main}, 'Edit characteristic', 'Edit characteristic', 'Modifică o caracteristică existentă.')}">
+<main>
+  <form class="form" th:action="@{/characteristics/update/{id}(id=${characteristic.idcharacteristic})}"
+        th:object="${characteristic}" method="post">
+    <label>Name</label>
+    <input type="text" th:field="*{name}" required>
+
+    <div class="btns" style="justify-content:flex-start;">
+      <button class="btn" type="submit">Update</button>
+      <a class="btn" th:href="@{/characteristics}">Back</a>
+    </div>
+  </form>
+</main>
+</html>

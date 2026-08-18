@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="layout :: layout(~{::main}, 'Categories', 'Categories (Characteristics)',
+      'Aici vezi animalele grupate pe Diet / Habitat / Class / Weight.')">
+<main>
+
+  <!-- DIET -->
+  <div class="card">
+    <h2>DIET</h2>
+    <table class="table">
+      <thead>
+      <tr>
+        <th th:each="col : ${dietCols}" th:text="${col}"></th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr>
+        <td th:each="col : ${dietCols}">
+          <div th:if="${dietMap.get(col) == null or #lists.isEmpty(dietMap.get(col))}">-</div>
+          <div th:each="a : ${dietMap.get(col)}" th:text="${a.name}"></div>
+        </td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- HABITAT -->
+  <div class="card">
+    <h2>HABITAT</h2>
+    <table class="table">
+      <thead>
+      <tr>
+        <th th:each="col : ${habitatCols}" th:text="${col}"></th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr>
+        <td th:each="col : ${habitatCols}">
+          <div th:if="${habitatMap.get(col) == null or #lists.isEmpty(habitatMap.get(col))}">-</div>
+          <div th:each="a : ${habitatMap.get(col)}" th:text="${a.name}"></div>
+        </td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- CLASS -->
+  <div class="card">
+    <h2>CLASS</h2>
+    <table class="table">
+      <thead>
+      <tr>
+        <th th:each="col : ${classCols}" th:text="${col}"></th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr>
+        <td th:each="col : ${classCols}">
+          <div th:if="${classMap.get(col) == null or #lists.isEmpty(classMap.get(col))}">-</div>
+          <div th:each="a : ${classMap.get(col)}" th:text="${a.name}"></div>
+        </td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- WEIGHT -->
+  <div class="card">
+    <h2>WEIGHT</h2>
+    <table class="table">
+      <thead>
+      <tr>
+        <th th:each="col : ${weightCols}" th:text="${col}"></th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr>
+        <td th:each="col : ${weightCols}">
+          <div th:if="${weightMap.get(col) == null or #lists.isEmpty(weightMap.get(col))}">-</div>
+          <div th:each="a : ${weightMap.get(col)}" th:text="${a.name}"></div>
+        </td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
+
+</main>
+</html>

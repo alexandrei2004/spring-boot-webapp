@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="layout :: layout(~{::main}, 'Animal-Characteristics', 'Animal-Characteristics', 'Manage links between animals and characteristics')">
+
+<main>
+  <div class="container">
+
+    <div class="btns">
+      <a class="btn" th:href="@{/animal-characteristics/new}">Add link</a>
+    </div>
+
+    <table class="table">
+      <thead>
+        <tr>
+          <th>ID link</th>
+          <th>Animal name</th>
+          <th>Animal ID</th>
+          <th>Characteristic name</th>
+          <th>Characteristic ID</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr th:each="l : ${links}">
+          <td th:text="${l.idlink}"></td>
+          <td th:text="${l.animal.name}"></td>
+          <td th:text="${l.animal.idanimal}"></td>
+          <td th:text="${l.characteristic.name}"></td>
+          <td th:text="${l.characteristic.idcharacteristic}"></td>
+          <td>
+            <div class="btns">
+              <a class="btn btn-small" th:href="@{/animal-characteristics/edit/{id}(id=${l.idlink})}">Edit</a>
+              <a class="btn btn-small btn-danger"
+                 th:href="@{/animal-characteristics/delete/{id}(id=${l.idlink})}"
+                 onclick="return confirm('Delete this link?');">Delete</a>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+  </div>
+</main>
+</html>

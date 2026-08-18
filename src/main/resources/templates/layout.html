@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:fragment="layout(content, title, headline, subtitle)">
+<head>
+  <meta charset="UTF-8">
+  <title th:text="${title}">Animals App</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+  <div class="topbar">
+    <a th:href="@{/}">Home</a>
+    <a th:href="@{/animals}">Animals</a>
+    <a th:href="@{/characteristics}">Characteristics</a>
+    <a th:href="@{/animal-characteristics}">Animal-Characteristics</a>
+  </div>
+
+  <div class="page">
+    <div class="hero">
+      <h1 th:text="${headline}">Headline</h1>
+      <p th:text="${subtitle}">Subtitle</p>
+    </div>
+
+    <main th:replace="${content}"></main>
+  </div>
+</body>
+</html>

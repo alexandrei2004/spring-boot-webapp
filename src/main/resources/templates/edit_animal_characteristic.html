@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+ th:replace="~{layout :: layout(~{::main}, 'Edit link', 'Edit link', 'Modifica legatura')}">
+
+<main>
+<div class="container">
+  <form class="form"
+        th:action="@{/animal-characteristics/update/{id}(id=${link.idlink})}"
+        method="post">
+
+    <label>Animal ID</label>
+    <input type="number" name="idanimal" th:value="${link.animal.idanimal}" required>
+
+    <label>Characteristic ID</label>
+    <input type="number" name="idcharacteristic" th:value="${link.characteristic.idcharacteristic}" required>
+
+    <button class="btn" type="submit">Save</button>
+    <a class="btn" th:href="@{/animal-characteristics}">Back</a>
+  </form>
+
+  <div class="card">
+    <h3>Animals list</h3>
+    <table class="table">
+      <thead>
+        <tr><th>ID</th><th>Name</th></tr>
+      </thead>
+      <tbody>
+        <tr th:each="a : ${animals}">
+          <td th:text="${a.idanimal}"></td>
+          <td th:text="${a.name}"></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Characteristics list</h3>
+    <table class="table">
+      <thead>
+        <tr><th>ID</th><th>Name</th></tr>
+      </thead>
+      <tbody>
+        <tr th:each="c : ${characteristics}">
+          <td th:text="${c.idcharacteristic}"></td>
+          <td th:text="${c.name}"></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+</div>
+</main>
+</html>
